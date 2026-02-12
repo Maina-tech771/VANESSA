@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Vanessa 💜</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    overflow: hidden;
+}
+
+/* ========== COMMON PAGE STYLE ========== */
+.page {
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+}
+
+.active {
+    display: flex;
+}
+
+/* ========== PAGE 1 (FRONT) ========== */
+#page1 {
+    background: linear-gradient(135deg, #6a0dad, #9b59b6);
+    color: white;
+}
+
+.ribbon {
+    background: maroon;
+    padding: 20px 40px;
+    font-size: 28px;
+    border-radius: 8px;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.open-btn {
+    padding: 15px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: white;
+    color: #6a0dad;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.open-btn:hover {
+    transform: scale(1.1);
+}
+
+/* ========== PAGE 2 (VALENTINE QUESTION) ========== */
+#page2 {
+    background: linear-gradient(135deg, #7d3cff, #b388ff);
+    color: white;
+    overflow: hidden;
+}
+
+.question {
+    font-size: 32px;
+    margin-bottom: 40px;
+    font-weight: 600;
+}
+
+.btn-container {
+    position: relative;
+    width: 300px;
+    height: 200px;
+}
+
+.yes-btn, .no-btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    position: absolute;
+    font-size: 18px;
+}
+
+.yes-btn {
+    background: #ff4d6d;
+    color: white;
+    font-weight: 800;
+    left: 30px;
+}
+
+.no-btn {
+    background: white;
+    color: #6a0dad;
+    right: 30px;
+}
+
+/* Vibrate animation */
+@keyframes vibrate {
+    0% { transform: translate(0); }
+    25% { transform: translate(-2px, 2px); }
+    50% { transform: translate(2px, -2px); }
+    75% { transform: translate(-2px, -2px); }
+    100% { transform: translate(2px, 2px); }
+}
+
+.vibrate {
+    animation: vibrate 0.3s linear infinite;
+}
+
+/* Stars Background */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(red 1px, transparent 1px);
+    background-size: 25px 25px;
+    opacity: 0.4;
+    z-index: 0;
+}
+
+#page2 > * {
+    z-index: 1;
+}
+
+/* ========== PAGE 3 (FINAL MESSAGE) ========== */
+#page3 {
+    background: linear-gradient(135deg, #2e003e, #4b0082);
+    color: white;
+    padding: 40px;
+}
+
+.final-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 50px;
+    margin-bottom: 30px;
+}
+
+.final-message {
+    max-width: 700px;
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+/* Popup Message */
+.popup {
+    position: fixed;
+    background: white;
+    color: #6a0dad;
+    padding: 20px 40px;
+    border-radius: 10px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    display: none;
+    z-index: 10;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+    <div class="ribbon">Here is a gift for you my love 💜</div>
+    <button class="open-btn" onclick="openGift()">Click to Open</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+    <div class="stars"></div>
+    <div class="question">Will you be my Valentine?</div>
+    <div class="btn-container">
+        <button class="yes-btn" onclick="yesClicked()">YES 💖</button>
+        <button class="no-btn" id="noBtn">NO 😅</button>
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+    <div class="stars" style="background-image: radial-gradient(#d8b4fe 1px, transparent 1px); background-size:20px 20px;"></div>
+    <div class="final-title">My Love 💜</div>
+    <div class="final-message">
+        You are loved, appreciated, and valued more than you know.  
+        I’m so thankful for our friendship.  
+        No matter where life takes us, I’ll always be rooting for you.
+    </div>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup"></div>
+
+<script>
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const page3 = document.getElementById("page3");
+const noBtn = document.getElementById("noBtn");
+const popup = document.getElementById("popup");
+
+function openGift() {
+    page1.classList.remove("active");
+    page2.classList.add("active");
+}
+
+/* NO BUTTON FLOAT */
+noBtn.addEventListener("mouseover", moveNoButton);
+noBtn.addEventListener("click", function() {
+    noBtn.classList.add("vibrate");
+    showPopup("Opps! Nothing like that here 😌");
+    setTimeout(() => {
+        noBtn.classList.remove("vibrate");
+    }, 1000);
+});
+
+function moveNoButton() {
+    const container = document.querySelector(".btn-container");
+    const maxX = container.clientWidth - noBtn.clientWidth;
+    const maxY = container.clientHeight - noBtn.clientHeight;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+}
+
+/* YES BUTTON */
+function yesClicked() {
+    const yesBtn = document.querySelector(".yes-btn");
+    yesBtn.classList.add("vibrate");
+    showPopup("Glad you accepted 💖");
+
+    setTimeout(() => {
+        yesBtn.classList.remove("vibrate");
+        page2.classList.remove("active");
+        page3.classList.add("active");
+    }, 1500);
+}
+
+/* POPUP FUNCTION */
+function showPopup(message) {
+    popup.innerText = message;
+    popup.style.display = "block";
+
+    setTimeout(() => {
+        popup.style.display = "none";
+    }, 1500);
+}
+</script>
+
+</body>
+</html>
